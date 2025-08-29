@@ -1,0 +1,99 @@
+<html>
+<head>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+        .error {
+            color: red;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h2 style="text-align:center;">Registration Page</h2>
+    <fieldset>
+        <legend align="center">REGISTRATION PAGE</legend>
+        <img src="jio.webp" height="100">
+        <br/><br/>
+
+        <!-- Username -->
+        <label for="username">Username:</label>
+        <input type="text" id="username">
+        <p class="error" id="uerror">Please enter a username</p>
+        <br/><br/>
+
+        <!-- Password -->
+        <label for="password">Password:</label>
+        <input type="password" id="password">
+        <p class="error" id="perror">Please enter a password</p>
+        <br/><br/>
+
+        <!-- Email -->
+        <label for="email">E-mail:</label>
+        <input type="text" id="email">
+        <p class="error" id="eerror">Please enter a valid email</p>
+        <br/><br/>
+
+        <!-- Phone -->
+        <label for="phone">Phone Number:</label>
+        <input type="text" id="phone">
+        <p class="error" id="pherror">Please enter a valid phone number</p>
+        <br/><br/>
+
+        <!-- Gender -->
+        <label>Gender:</label>
+        <input type="radio" name="gender" value="Male" id="male">
+        <label for="male">Male</label>
+        <input type="radio" name="gender" value="Female" id="female">
+        <label for="female">Female</label>
+        <p class="error" id="gerror">Please select a gender</p>
+        <br/><br/>
+
+        <!-- Languages -->
+        <label>Languages Known:</label>
+        <input type="checkbox" name="lang" value="English" id="english">
+        <label for="english">English</label><br/>
+        <input type="checkbox" name="lang" value="Telugu" id="telugu">
+        <label for="telugu">Telugu</label><br/>
+        <input type="checkbox" name="lang" value="Tamil" id="tamil">
+        <label for="tamil">Tamil</label><br/>
+        <input type="checkbox" name="lang" value="Hindi" id="hindi">
+        <label for="hindi">Hindi</label>
+        <p class="error" id="lerror">Please select at least one language</p>
+        <br/><br/>
+
+        <button type="button" onclick="validateForm()">SUBMIT</button>
+    </fieldset>
+
+    <script>
+        function validateForm() {
+            let isValid = true;
+            let username = document.getElementById("username").value.trim();
+            document.getElementById("uerror").style.display = username === "" ? "block" : "none";
+            if (username === "") isValid = false;
+            let password = document.getElementById("password").value.trim();
+            document.getElementById("perror").style.display = password === "" ? "block" : "none";
+            if (password === "") isValid = false;
+            let email = document.getElementById("email").value.trim();
+            let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            document.getElementById("eerror").style.display = !emailPattern.test(email) ? "block" : "none";
+            if (!emailPattern.test(email)) isValid = false;
+            let phone = document.getElementById("phone").value.trim();
+            let phonePattern = /^[0-9]{10}$/;
+            document.getElementById("pherror").style.display = !phonePattern.test(phone) ? "block" : "none";
+            if (!phonePattern.test(phone)) isValid = false;
+            let genderSelected = document.querySelector("input[name='gender']:checked");
+            document.getElementById("gerror").style.display = genderSelected ? "none" : "block";
+            if (!genderSelected) isValid = false;        
+            let langSelected = document.querySelectorAll("input[name='lang']:checked").length;
+            document.getElementById("lerror").style.display = langSelected > 0 ? "none" : "block";
+            if (langSelected === 0) isValid = false;
+            if (isValid) {
+                alert("Registration Successful!");
+            }
+        }
+    </script>
+</body>
+</html>

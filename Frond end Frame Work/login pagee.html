@@ -1,0 +1,61 @@
+<html>
+<head>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+        #uerror, #perror {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h2 style="color:blue; text-align:center;">Login Page</h2>
+    <fieldset>
+        <legend align="center">LOGIN</legend>
+        <img src="jio.webp" height="100" />
+        <br/><br/>
+
+        <label for="u">Username</label>
+        <input type="text" id="u" onkeyup="validation()">
+        <p style="color:red" id="uerror">Please enter the userid</p>
+        <br/><br/>
+
+        <label for="p">Password</label>
+        <input type="password" id="p" onkeyup="validation()">
+        <p style="color:red" id="perror">Please enter the password</p>
+        <br/><br/>
+
+        <button type="button" onclick="myfunc()" disabled>SUBMIT</button>
+        &nbsp;&nbsp;
+        <button type="reset" onclick="myfunc()">RESET</button>
+        <br/><br/>
+        <a href="./register.html">Register Here</a>
+    </fieldset>
+
+    <script>
+        function myfunc() {
+            alert("Form submitted!");
+        }
+
+        function validation() {
+            var user = {
+                u: document.getElementById("u").value.trim(),
+                p: document.getElementById("p").value.trim(),
+            };
+
+            // Show/hide error messages
+            document.getElementById("uerror").style.display = user.u.length === 0 ? "block" : "none";
+            document.getElementById("perror").style.display = user.p.length === 0 ? "block" : "none";
+
+            // Enable/disable button
+            if (user.u.length === 0 || user.p.length === 0) {
+                document.querySelector("button[type='button']").setAttribute("disabled", true);
+            } else {
+                document.querySelector("button[type='button']").removeAttribute("disabled");
+            }
+        }
+    </script>
+</body>
+</html>
